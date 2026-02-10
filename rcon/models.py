@@ -570,6 +570,7 @@ class PlayerStats(Base):
     teamkills_streak: Mapped[int] = mapped_column()
     deaths_by_tk: Mapped[int] = mapped_column()
     deaths_by_tk_streak: Mapped[int] = mapped_column()
+    vehicles_destroyed: Mapped[int] = mapped_column(default=0)
     nb_vote_started: Mapped[int] = mapped_column()
     nb_voted_yes: Mapped[int] = mapped_column()
     nb_voted_no: Mapped[int] = mapped_column()
@@ -662,6 +663,7 @@ class PlayerStats(Base):
             "teamkills_streak": self.teamkills_streak,
             "deaths_by_tk": self.deaths_by_tk,
             "deaths_by_tk_streak": self.deaths_by_tk_streak,
+            "vehicles_destroyed": self.vehicles_destroyed,
             "nb_vote_started": self.nb_vote_started,
             "nb_voted_yes": self.nb_voted_yes,
             "nb_voted_no": self.nb_voted_no,

@@ -287,9 +287,11 @@ class LogLoop:
                     p_defense=0,
                     support=player["support"],
                     p_support=0,
+                    vehicles_destroyed=player.get("vehicles_destroyed", 0),
+                    p_vehicles_destroyed=0,
                 ),
             )
-            for stat in ["combat", "offense", "defense", "support"]:
+            for stat in ["combat", "offense", "defense", "support", "vehicles_destroyed"]:
                 if player[stat] < p[stat]:
                     p["p_" + stat] = p["p_" + stat] + p[stat]
 

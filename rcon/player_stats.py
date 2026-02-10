@@ -205,6 +205,7 @@ class BaseStats:
                 "offense": 0,
                 "defense": 0,
                 "support": 0,
+                "vehicles_destroyed": 0,
             }
 
             streaks = Streaks()
@@ -603,6 +604,7 @@ def current_game_stats():
         if map_stat is None:
             logger.info("No stats for: " + stat[PLAYER_ID])
             continue
+        stat["vehicles_destroyed"] = map_stat.get("vehicles_destroyed", 0) + map_stat.get("p_vehicles_destroyed", 0)
         stat["combat"] = map_stat["combat"] + map_stat["p_combat"]
         stat["offense"] = map_stat["offense"] + map_stat["p_offense"]
         stat["defense"] = map_stat["defense"] + map_stat["p_defense"]

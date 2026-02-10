@@ -35,6 +35,7 @@ class PlayerStatsEnum(str, enum.Enum):
     KILLS_PER_MINUTE = "kills_per_minute"
     DEATHS_PER_MINUTE = "deaths_per_minute"
     TIME_SECONDS = "time_seconds"
+    VEHICLES_DESTROYED = "vehicles_destroyed"
 
 
 STAT_DISPLAY_LOOKUP = {
@@ -52,6 +53,7 @@ STAT_DISPLAY_LOOKUP = {
     PlayerStatsEnum.SHORTEST_LIFE_SECS: "shortest_life_secs",
     PlayerStatsEnum.TIME_SECONDS: "time_seconds",
     PlayerStatsEnum.NB_VOTE_STARTED: "nb_vote_started",
+    PlayerStatsEnum.VEHICLES_DESTROYED: "vehicles_destroyed",
 }
 
 
@@ -455,6 +457,7 @@ class PlayerStatsType(TypedDict):
     weapons: Optional[dict]
     death_by_weapons: Optional[dict]
     team: Optional[PlayerTeamAssociation]
+    vehicles_destroyed: Optional[int]
 
 
 class PlayerStat(TypedDict):
@@ -466,6 +469,8 @@ class PlayerStat(TypedDict):
     p_defense: int
     support: int
     p_support: int
+    vehicles_destroyed: int
+    p_vehicles_destroyed: int
 
 
 class CachedLiveGameStats(TypedDict):

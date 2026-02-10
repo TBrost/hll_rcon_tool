@@ -254,6 +254,7 @@ def record_stats_from_map(
                 most_killed=stats.get("most_killed"),
                 death_by=stats.get("death_by"),
                 death_by_weapons=stats.get("death_by_weapons"),
+                vehicles_destroyed=map_stats.get("vehicles_destroyed", 0) + map_stats.get("p_vehicles_destroyed", 0),
                 combat=map_stats.get("combat", 0) + map_stats.get("p_combat", 0),
                 offense=map_stats.get("offense", 0) + map_stats.get("p_offense", 0),
                 defense=map_stats.get("defense", 0) + map_stats.get("p_defense", 0),
@@ -291,6 +292,7 @@ def record_stats_from_map(
                 existing.offense = player_stat.get("offense")
                 existing.defense = player_stat.get("defense")
                 existing.support = player_stat.get("support")
+                existing.vehicles_destroyed = player_stat.get("vehicles_destroyed")
             else:
                 logger.debug(f"Saving stats %s", player_stat)
                 player_stat_record = PlayerStats(**player_stat)
