@@ -347,6 +347,8 @@ class Rcon(ServerCtl):
                     squad["support"] = sum(p["support"] for p in squad["players"])
                     squad["kills"] = sum(p["kills"] for p in squad["players"])
                     squad["deaths"] = sum(p["deaths"] for p in squad["players"])
+                    squad["vehicle_kills"] = sum(p.get("vehicle_kills", 0) for p in squad["players"])
+                    squad["vehicles_destroyed"] = sum(p.get("vehicles_destroyed", 0) for p in squad["players"])
                 except Exception as e:
                     logger.exception(e)
 
@@ -375,6 +377,8 @@ class Rcon(ServerCtl):
                 "support": sum(s["support"] for s in squads.values()),
                 "kills": sum(s["kills"] for s in squads.values()),
                 "deaths": sum(s["deaths"] for s in squads.values()),
+                "vehicle_kills": sum(s.get("vehicle_kills", 0) for s in squads.values()),
+                "vehicles_destroyed": sum(s.get("vehicles_destroyed", 0) for s in squads.values()),
                 "count": sum(len(s["players"]) for s in squads.values()),
             }
 

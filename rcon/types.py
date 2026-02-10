@@ -454,6 +454,9 @@ class PlayerStatsType(TypedDict):
     death_by: Optional[dict]
     weapons: Optional[dict]
     death_by_weapons: Optional[dict]
+    vehicle_kills: Optional[int]
+    vehicles_destroyed: Optional[int]
+    level: Optional[int]
     team: Optional[PlayerTeamAssociation]
 
 
@@ -466,6 +469,9 @@ class PlayerStat(TypedDict):
     p_defense: int
     support: int
     p_support: int
+    vehicle_kills: int
+    vehicles_destroyed: int
+    level: int
 
 
 class CachedLiveGameStats(TypedDict):

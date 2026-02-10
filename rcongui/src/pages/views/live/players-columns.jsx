@@ -192,6 +192,22 @@ export const columns = [
     },
   },
   {
+    id: "vehicle_kills",
+    header: SortableHeader("VK", "Vehicle Kills"),
+    accessorKey: "vehicle_kills",
+    cell: ({ row }) => {
+      return <>{row.original.vehicle_kills}</>;
+    },
+  },
+  {
+    id: "vehicles_destroyed",
+    header: SortableHeader("VD", "Vehicles Destroyed"),
+    accessorKey: "vehicles_destroyed",
+    cell: ({ row }) => {
+      return <>{row.original.vehicles_destroyed}</>;
+    },
+  },
+  {
     id: "kpm",
     header: SortableHeader("KPM", "Kills/Min"),
     accessorFn: (row) => {

@@ -587,6 +587,9 @@ class PlayerStats(Base):
     death_by: Mapped[dict[str, int]] = mapped_column()
     weapons: Mapped[dict[str, int]] = mapped_column()
     death_by_weapons: Mapped[dict[str, int]] = mapped_column()
+    vehicle_kills: Mapped[int] = mapped_column(default=0)
+    vehicles_destroyed: Mapped[int] = mapped_column(default=0)
+    level: Mapped[int] = mapped_column(default=0)
 
     player: Mapped[PlayerID] = relationship(
         foreign_keys=[player_id_id], back_populates="stats"
@@ -679,6 +682,9 @@ class PlayerStats(Base):
             "death_by": self.death_by,
             "weapons": self.weapons,
             "death_by_weapons": self.death_by_weapons,
+            "vehicle_kills": self.vehicle_kills,
+            "vehicles_destroyed": self.vehicles_destroyed,
+            "level": self.level,
             "team": self.detect_team(),
         }
 

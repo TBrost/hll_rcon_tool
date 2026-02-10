@@ -287,6 +287,9 @@ class LogLoop:
                     p_defense=0,
                     support=player["support"],
                     p_support=0,
+                    vehicle_kills=player.get("vehicle_kills", 0),
+                    vehicles_destroyed=player.get("vehicles_destroyed", 0),
+                    level=player.get("level", 0),
                 ),
             )
             for stat in ["combat", "offense", "defense", "support"]:
@@ -294,6 +297,10 @@ class LogLoop:
                     p["p_" + stat] = p["p_" + stat] + p[stat]
 
                 p[stat] = player[stat]
+            
+            p["vehicle_kills"] = player.get("vehicle_kills", 0)
+            p["vehicles_destroyed"] = player.get("vehicles_destroyed", 0)
+            p["level"] = player.get("level", 0)
             map_players[player_id] = p
         maps.update(0, m)
 

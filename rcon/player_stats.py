@@ -607,6 +607,9 @@ def current_game_stats():
         stat["offense"] = map_stat["offense"] + map_stat["p_offense"]
         stat["defense"] = map_stat["defense"] + map_stat["p_defense"]
         stat["support"] = map_stat["support"] + map_stat["p_support"]
+        stat["vehicle_kills"] = map_stat.get("vehicle_kills", 0)
+        stat["vehicles_destroyed"] = map_stat.get("vehicles_destroyed", 0)
+        stat["level"] = map_stat.get("level", 0)
     return stats
 
 
